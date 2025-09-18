@@ -14,7 +14,6 @@ public class CreateTaskDto {
     private String description;
     private LocalDate deadlineDate;
     private Integer status;
-    private String priority;
     private Long userId;
 }
 

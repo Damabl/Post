@@ -15,7 +15,6 @@ public class TaskDto {
     private String description;
     private LocalDate deadlineDate;
     private Integer status;
-    private String priority;
     private Long userId;
     private UserDto user; // Детали пользователя, назначенного на задачу
 }

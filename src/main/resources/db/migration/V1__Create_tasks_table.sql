@@ -26,3 +26,4 @@ INSERT INTO tasks (title, description, deadline_date, status, user_id) VALUES
 ('Database optimization', 'Optimize database queries and indexes', '2024-12-25', 0, 1)
 ON CONFLICT DO NOTHING;
 
+
