@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -17,5 +18,6 @@ public class TaskDto {
     private Integer status;
     private Long userId;
     private UserDto user; // Детали пользователя, назначенного на задачу
+    private List<FileInfoDto> attachedFiles; // Список прикрепленных файлов
 }
 

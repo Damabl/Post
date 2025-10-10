@@ -10,7 +10,19 @@ public interface UserServiceClient {
     
     @GetMapping("/api/users/{id}")
     UserDto getUserById(@PathVariable("id") Long id);
+
 }
+
+
+
+
+
+
+
+
+
+
+
 
 
 

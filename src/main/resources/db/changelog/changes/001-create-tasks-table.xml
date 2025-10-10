@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001" author="system">
+        <comment>Create tasks table</comment>
+        
+        <createTable tableName="tasks">
+            <column name="id" type="BIGSERIAL">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(500)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="deadline_date" type="DATE"/>
+            <column name="status" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+
+        <sql>ALTER TABLE tasks ADD CONSTRAINT chk_tasks_status CHECK (status IN (0, 1, 2, 3))</sql>
+
+        <sql>COMMENT ON COLUMN tasks.status IS '0 - created, 1 - in progress, 2 - done, 3 - failed'</sql>
+
+        <createIndex tableName="tasks" indexName="idx_tasks_user_id">
+            <column name="user_id"/>
+        </createIndex>
+        
+        <createIndex tableName="tasks" indexName="idx_tasks_status">
+            <column name="status"/>
+        </createIndex>
+        
+        <createIndex tableName="tasks" indexName="idx_tasks_deadline_date">
+            <column name="deadline_date"/>
+        </createIndex>
+
+    </changeSet>
+
+    <changeSet id="002" author="system">
+        <comment>Insert sample data</comment>
+        
+        <insert tableName="tasks">
+            <column name="title" value="Complete project documentation"/>
+            <column name="description" value="Write comprehensive documentation for the microservices project"/>
+            <column name="deadline_date" value="2024-12-31"/>
+            <column name="status" value="0"/>
+            <column name="user_id" value="1"/>
+        </insert>
+        
+        <insert tableName="tasks">
+            <column name="title" value="Review code"/>
+            <column name="description" value="Code review for all modules"/>
+            <column name="deadline_date" value="2024-12-15"/>
+            <column name="status" value="1"/>
+            <column name="user_id" value="2"/>
+        </insert>
+        
+        <insert tableName="tasks">
+            <column name="title" value="Setup CI/CD pipeline"/>
+            <column name="description" value="Configure automated deployment pipeline"/>
+            <column name="deadline_date" value="2024-12-20"/>
+            <column name="status" value="2"/>
+            <column name="user_id" value="3"/>
+        </insert>
+        
+        <insert tableName="tasks">
+            <column name="title" value="Database optimization"/>
+            <column name="description" value="Optimize database queries and indexes"/>
+            <column name="deadline_date" value="2024-12-25"/>
+            <column name="status" value="0"/>
+            <column name="user_id" value="1"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
+

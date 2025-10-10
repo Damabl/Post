@@ -2,6 +2,7 @@ package com.example.demo.service;
 
 import com.example.demo.client.UserServiceClient;
 import com.example.demo.dto.CreateTaskDto;
+import com.example.demo.dto.FileInfoDto;
 import com.example.demo.dto.TaskDto;
 import com.example.demo.dto.UserDto;
 import com.example.demo.entity.Task;
@@ -9,6 +10,7 @@ import com.example.demo.exception.UserNotFoundException;
 import com.example.demo.exception.UserServiceUnavailableException;
 import com.example.demo.mapper.TaskMapper;
 import com.example.demo.repository.TaskRepository;
+import com.example.demo.service.FileMetadataService;
 import feign.FeignException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -27,6 +29,7 @@ public class TaskService {
     private final TaskRepository taskRepository;
     private final TaskMapper taskMapper;
     private final UserServiceClient userServiceClient;
+    private final FileMetadataService fileMetadataService;
     
     public List<TaskDto> getAllTasks() {
         return taskRepository.findAll()
@@ -39,6 +42,11 @@ public class TaskService {
         Task task = taskRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
         return enrichTaskWithUser(task);
+    }
+
+    public Task getTaskEntityById(Long id) {
+        return taskRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
     }
     
     public List<TaskDto> getTasksByUserId(Long userId) {
@@ -100,6 +108,7 @@ public class TaskService {
     private TaskDto enrichTaskWithUserData(Task task, UserDto userDto) {
         TaskDto taskDto = taskMapper.toDto(task);
         taskDto.setUser(userDto);
+        taskDto.setAttachedFiles(fileMetadataService.getFilesByTaskId(task.getId()));
         return taskDto;
     }
     
@@ -125,6 +134,7 @@ public class TaskService {
                      task.getId(), task.getUserId(), e.getMessage(), e);
             taskDto.setUser(null);
         }
+        taskDto.setAttachedFiles(fileMetadataService.getFilesByTaskId(task.getId()));
         return taskDto;
     }
 }
